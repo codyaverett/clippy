@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300">
+  <defs>
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d0d0d0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#a0a0a0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#808080;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="metalGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b0b0b0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Clippy body (paperclip shape) -->
+  <g id="clippy-body">
+    <!-- Main paperclip body -->
+    <path d="M 100 40
+             C 55 40, 30 70, 30 110
+             L 30 180
+             C 30 230, 60 260, 100 260
+             C 140 260, 170 230, 170 180
+             L 170 90
+             C 170 65, 155 50, 130 50
+             C 105 50, 90 65, 90 90
+             L 90 160
+             C 90 175, 100 185, 115 185
+             C 130 185, 140 175, 140 160
+             L 140 100"
+          stroke="#808080" 
+          stroke-width="15" 
+          fill="none"
+          stroke-linecap="round"/>
+    
+    <!-- Inner highlight for 3D effect -->
+    <path d="M 100 45
+             C 60 45, 35 72, 35 110
+             L 35 178
+             C 35 225, 62 255, 100 255
+             C 138 255, 165 225, 165 178
+             L 165 92
+             C 165 70, 152 55, 130 55
+             C 108 55, 95 70, 95 92
+             L 95 158
+             C 95 170, 102 180, 115 180
+             C 128 180, 135 170, 135 158
+             L 135 102"
+          stroke="url(#metalGradient2)" 
+          stroke-width="8" 
+          fill="none"
+          stroke-linecap="round"/>
+  </g>
+  
+  <!-- Clippy face -->
+  <g id="clippy-face">
+    <!-- Face background circle -->
+    <circle cx="100" cy="85" r="35" fill="#f0f0f0" stroke="#808080" stroke-width="2"/>
+    
+    <!-- Left eye white -->
+    <ellipse cx="88" cy="80" rx="10" ry="14" fill="white" stroke="#404040" stroke-width="1.5"/>
+    <!-- Left pupil -->
+    <circle id="left-pupil" cx="88" cy="82" r="5" fill="#000000"/>
+    <!-- Left eye shine -->
+    <circle cx="90" cy="79" r="2" fill="white" opacity="0.8"/>
+    
+    <!-- Right eye white -->
+    <ellipse cx="112" cy="80" rx="10" ry="14" fill="white" stroke="#404040" stroke-width="1.5"/>
+    <!-- Right pupil -->
+    <circle id="right-pupil" cx="112" cy="82" r="5" fill="#000000"/>
+    <!-- Right eye shine -->
+    <circle cx="114" cy="79" r="2" fill="white" opacity="0.8"/>
+    
+    <!-- Eyebrows -->
+    <path id="left-eyebrow" d="M 78 68 Q 88 65, 98 68" stroke="#404040" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path id="right-eyebrow" d="M 102 68 Q 112 65, 122 68" stroke="#404040" stroke-width="2" fill="none" stroke-linecap="round"/>
+    
+    <!-- Smile -->
+    <path d="M 85 95 Q 100 105, 115 95" stroke="#404040" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Blink animation overlay -->
+  <g id="blink-animation" opacity="0">
+    <rect x="78" y="78" width="44" height="8" rx="4" fill="#f0f0f0"/>
+  </g>
+</svg>

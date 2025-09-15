@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.clippy-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.clippy-container.minimized {
+    transform: translateY(300px);
+}
+
+.clippy-character {
+    width: 120px;
+    height: 180px;
+    position: relative;
+    cursor: move;
+    animation: idle-bounce 2s ease-in-out infinite;
+}
+
+.clippy-character img {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.clippy-character:hover {
+    animation: excited-wiggle 0.5s ease-in-out;
+}
+
+.clippy-eyes-container {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 30px;
+    pointer-events: none;
+}
+
+.eye-tracker {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: transparent;
+    border-radius: 50%;
+}
+
+.left-eye {
+    left: 12px;
+    top: 12px;
+}
+
+.right-eye {
+    right: 12px;
+    top: 12px;
+}
+
+.speech-bubble {
+    position: absolute;
+    bottom: 190px;
+    right: 0;
+    background: #fffef0;
+    border: 2px solid #333;
+    border-radius: 20px;
+    padding: 15px;
+    min-width: 250px;
+    max-width: 350px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: bubble-pop-in 0.3s ease-out;
+}
+
+.speech-bubble.hidden {
+    display: none;
+}
+
+.bubble-content {
+    position: relative;
+    z-index: 1;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.bubble-tail {
+    position: absolute;
+    bottom: -10px;
+    right: 30px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #333;
+}
+
+.bubble-tail::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    right: -8px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #fffef0;
+}
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.typing-indicator.hidden {
+    display: none;
+}
+
+.typing-indicator span {
+    height: 8px;
+    width: 8px;
+    background: #666;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typing-bounce 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.chat-interface {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 400px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+    animation: message-slide-in 0.3s ease-out;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: #667eea;
+    color: white;
+}
+
+.clippy-message {
+    align-self: flex-start;
+    background: #f0f0f0;
+    color: #333;
+}
+
+.chat-input-container {
+    padding: 15px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 10px;
+}
+
+.user-input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.user-input:focus {
+    border-color: #764ba2;
+}
+
+.send-button {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.send-button:hover {
+    background: #764ba2;
+}
+
+.minimize-button {
+    position: fixed;
+    bottom: 210px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background: #333;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1001;
+    transition: all 0.3s;
+}
+
+.minimize-button:hover {
+    background: #555;
+    transform: scale(1.1);
+}
+
+.suggestions {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.suggestions.hidden {
+    display: none;
+}
+
+.suggestion-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+#suggestion-list {
+    list-style: none;
+    padding-left: 20px;
+}
+
+#suggestion-list li {
+    padding: 5px 0;
+    cursor: pointer;
+    color: #667eea;
+    transition: color 0.3s;
+}
+
+#suggestion-list li:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Animations */
+@keyframes idle-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes excited-wiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-5deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes bubble-pop-in {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes typing-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes message-slide-in {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes tap-tap {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    25% {
+        transform: rotate(-10deg) scale(1.05);
+    }
+    50% {
+        transform: rotate(0deg) scale(1);
+    }
+    75% {
+        transform: rotate(10deg) scale(1.05);
+    }
+}
+
+.clippy-character.tapping {
+    animation: tap-tap 0.5s ease-in-out 2;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .chat-interface {
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+    }
+    
+    .clippy-container {
+        bottom: 530px;
+    }
+}

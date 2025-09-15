@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clippy AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="clippy-container" class="clippy-container">
+        <div id="clippy-character" class="clippy-character">
+            <img src="/assets/clippy.svg" alt="Clippy" id="clippy-svg">
+            <div class="clippy-eyes-container">
+                <div class="eye-tracker left-eye"></div>
+                <div class="eye-tracker right-eye"></div>
+            </div>
+        </div>
+        
+        <div id="speech-bubble" class="speech-bubble hidden">
+            <div class="bubble-content">
+                <p id="clippy-message">Hi! I'm Clippy, your AI assistant. How can I help you today?</p>
+                <div id="typing-indicator" class="typing-indicator hidden">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="bubble-tail"></div>
+        </div>
+    </div>
+    
+    <div id="chat-interface" class="chat-interface">
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-container">
+            <input 
+                type="text" 
+                id="user-input" 
+                class="user-input" 
+                placeholder="Ask Clippy anything..."
+                autocomplete="off"
+            >
+            <button id="send-button" class="send-button">Send</button>
+        </div>
+    </div>
+    
+    <div id="minimize-button" class="minimize-button" title="Minimize Clippy">_</div>
+    
+    <div id="suggestions" class="suggestions hidden">
+        <p class="suggestion-title">It looks like you're trying to:</p>
+        <ul id="suggestion-list">
+            <li>Write a document</li>
+            <li>Get some help</li>
+            <li>Learn something new</li>
+        </ul>
+    </div>
+
+    <script src="clippy.js"></script>
+</body>
+</html>
